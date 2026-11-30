@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ _("shop.nav.cart") }}</h1>
+{% if flash %}<p class="flash">{{ flash }}</p>{% endif %}
+{% if broken %}<p class="flash err">{{ _("cart.items_unavailable") }}</p>{% endif %}
+{% if rows %}<table>{% for r in rows %}<tr><td>{{ pick(r.line, "name") }}{% if r.data.on_sale %} <span class="mut">%</span>{% endif %}{% if r.line.promo_code %}<br><span class="mut">{{ r.line.promo_code }}</span>{% endif %}</td>
+<td><form method="post" action="/cart/change" class="row" style="flex-wrap:nowrap"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="line" value="{{ r.line.id }}">
+<button name="action" value="minus">−</button><span>{{ r.data.qty }}</span><button name="action" value="plus">+</button><button name="action" value="remove" class="l">✕</button></form></td>
+<td class="r">{{ r.data.line_total|money }} {{ currency() }}</td></tr>{% endfor %}
+<tr><td colspan="2"><strong>{{ _("shop.total") }}</strong></td><td class="r"><strong>{{ total|money }} {{ currency() }}</strong></td></tr></table>
+<p class="row"><a class="btn p" href="/checkout">{{ _("shop.checkout") }}</a>
+<form method="post" action="/cart/clear" style="margin:0"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="l">{{ _("shop.cart.clear") }}</button></form></p>
+{% else %}<p class="mut">{{ _("cart.empty") }}</p><p><a href="/">{{ _("shop.catalog") }}</a></p>{% endif %}
+{% endblock %}

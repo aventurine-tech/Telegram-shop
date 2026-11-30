@@ -10,6 +10,15 @@ When `development` is promoted to `main`, the Unreleased block becomes a dated r
 
 ## [Unreleased] — `development`
 
+### Web storefront with Telegram sign-in (2026-11-30)
+Customers can browse and place pre-orders in a browser, next to the bot. Off by default (`WEB_SHOP_ENABLED=0`).
+- **Added** a customer storefront served by the existing web app at `/` (the staff panel stays at `/admin`): catalog with categories and search, product pages with weight options and pictures, cart, checkout (pickup or delivery, delivery methods, payment on receipt or MIA when set), *My pre-orders*, `/terms` and `/privacy`. en/ru/ro, light and dark.
+- **Added** sign-in with the **Telegram Login Widget**: the signature is checked on the server with the bot token, a login older than a day is refused, the account is the same Telegram account as in the bot (cart, orders, language and the 18+ answer are shared). `WEB_LOGIN_BOT_TOKEN` / `WEB_LOGIN_BOT_USERNAME` allow a separate small bot for sign-in.
+- **Added** the 18+ question before the catalog (same `ADULTS_ONLY` / `BUSINESS_ONLY` rules and the same `users.age_confirmed_at`); nothing but the login page, `/terms` and `/privacy` is visible without signing in.
+- **Changed** orders placed on the web use `create_order_transaction` and the same staff alert in Telegram, so stock, prices, promo lines already in a cart, delivery fees and audit entries behave as in the bot (audit entries say `via=web`).
+- **Security** signed, HttpOnly, `SameSite=Lax` session cookie (14 days) separate from the panel session; a per-session token on every form; blocked users cannot sign in; other customers' orders return 404.
+- **Not included** entering a promo code on the web (a code already on a cart line from the bot is applied), paying with store balance, reviews, favorites.
+
 ### Configuration manual (2026-11-30)
 - **Added** `docs/CONFIGURATION.md`: every environment variable (purpose, default, example, which are required), the settings changed while the bot runs (bot admin menu and web panel), the limits built into the code, recipes and troubleshooting. Checked against `bot/misc/env.py` and the code that reads each value. Also in Romanian (`CONFIGURATION.ro.md`) and Russian (`CONFIGURATION.ru.md`). The three versions document `ADULTS_ONLY` (on by default) and `BUSINESS_ONLY` and the 18+ question.
 - **Changed** `.env.example` ships `BOT_LOCALE=ru`, the same as the code default (it said `ro`).

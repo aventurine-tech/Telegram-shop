@@ -135,6 +135,9 @@ are not an env setting: they are the **shipping methods** you create in the pane
 | `ADMIN_PASSWORD` | Password of that first account, same rule. Change it under *My account* afterwards. | `admin` | a strong password |
 | `SECRET_KEY` | Signs the admin session cookie and encrypts stored two-step sign-in secrets. Generate with `python -c "import secrets; print(secrets.token_hex(32))"`. Changing it logs everyone out **and** makes two-step secrets unreadable (an Admin must reset those accounts). | `change-me-in-production` | 64 hex characters |
 | `ADMIN_COOKIE_SECURE` | Mark the session cookie `Secure` (HTTPS only). `auto` = on unless the panel is loopback-only. Force with `1` / `0` (also `true/yes`, `false/no`) when a reverse proxy terminates TLS. | `auto` | `auto` |
+| `WEB_SHOP_ENABLED` | `1` serves the customer web storefront at `/` (catalog, cart, checkout, order history; customers sign in with Telegram). The staff panel stays at `/admin`. `0`: `/` opens the panel as before. Needs a public HTTPS domain, `/setdomain` for the login bot in BotFather, and a reverse proxy that forwards everything **except** `/admin`, `/metrics` and `/health`. | `0` | `1` |
+| `WEB_LOGIN_BOT_TOKEN` | Token of the bot whose *Log in with Telegram* button signs customers in. Empty: the main bot (`TOKEN`). A separate small bot works: Telegram ids are global, so customers keep their cart, orders and 18+ answer. | empty | `123456:ABC…` |
+| `WEB_LOGIN_BOT_USERNAME` | Username (without `@`) of that bot. Empty: read from the main bot at start. Set it when `WEB_LOGIN_BOT_TOKEN` is set. | empty | `umbra_login_bot` |
 
 **Safety interlock:** the bot **refuses to start** if `SECRET_KEY` or `ADMIN_PASSWORD` is still the default *and* the panel is
 reachable, meaning `ADMIN_HOST` is not loopback or `WEBHOOK_ENABLED=1`. On a loopback-only bind it only logs a warning.

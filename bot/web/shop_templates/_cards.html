@@ -1,0 +1,9 @@
+{% macro grid(items) %}
+<ul class="grid">{% for c in items %}<li><div class="card"><a class="c" href="/p/{{ c.id }}">
+{% if c.picture %}<img src="/img/{{ c.id }}" alt="" loading="lazy">{% else %}<div class="ph">—</div>{% endif %}
+<div class="t"><strong>{{ pick(c.row, "name") }}</strong><br>
+{% if c.on_sale %}<span class="old">{{ c.original|money }}</span>{% endif %}{% if c.from %}{{ _("shop.from") }} {% endif %}<strong>{{ c.price|money }} {{ currency() }}</strong>
+{% if not c.in_stock %}<br><span class="mut">{{ _("shop.item.out_of_stock") }}</span>{% endif %}</div></a></div></li>{% endfor %}</ul>
+{% endmacro %}
+{% macro pager(base, number, pages) %}{% if pages > 1 %}<div class="pg">
+{% if number > 1 %}<a href="{{ base }}p={{ number - 1 }}">←</a>{% endif %}<span class="mut">{{ number }} / {{ pages }}</span>{% if number < pages %}<a href="{{ base }}p={{ number + 1 }}">→</a>{% endif %}</div>{% endif %}{% endmacro %}
