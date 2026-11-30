@@ -389,7 +389,8 @@ Staff with the order-management permission always get order alerts in private ch
 | `HELPER_ID`                               | Support user Telegram ID                                      | –                                 |
 | `RULES`                                   | Rules text shown in the bot                                   | –                                 |
 | `SELLER_INFO`                             | Who the shop is, named in `/terms` and `/privacy` (legal name, IDNO, city) | – ("the shop that runs this bot") |
-| `ADULTS_ONLY`                             | `1` = 18+ clause in `/terms` and an age confirmation at checkout | `0`                            |
+| `ADULTS_ONLY`                             | `1` = 18+ question before the catalog, 18+ clause in `/terms`, age confirmation at checkout | `1`                |
+| `BUSINESS_ONLY`                           | `1` = pre-orders only from trade businesses (Law 278/2007 art. 21(2)); includes the 18+ rule | `0`               |
 | `BOT_LOCALE`                              | Default language (`en`, `ru`, `ro`) for people who haven't chosen one | `ru`                          |
 | `BOT_LOGFILE` / `BOT_AUDITFILE`           | Log file paths                                                | `logs/bot.log` / `logs/audit.log` |
 | `LOG_TO_STDOUT` / `LOG_TO_FILE` / `DEBUG` | `1`/`0` toggles                                               | `1` / `1` / `0`                   |

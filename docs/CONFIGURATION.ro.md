@@ -102,13 +102,10 @@ Dacă `DELIVERY_ENABLED` și `PICKUP_ENABLED` sunt ambele oprite, se scrie un av
 | `CHANNEL_ID` | ID-ul numeric al canalului. Are prioritate față de numele din `CHANNEL_URL` (necesar pentru canale private). O valoare nenumerică este ignorată cu un avertisment. | gol | `-1001234567890` |
 | `HELPER_ID` | ID-ul Telegram al persoanei de suport. Folosit pentru butonul Suport și `/support`; când e gol, se folosește proprietarul (`OWNER_ID`). | gol | `987654321` |
 | `RULES` | Textul ecranului „Reguli”. Când e gol, butonul Reguli răspunde „regulile nu sunt setate”. | gol | `"1. Fiți politicoși\n2. Fără spam"` |
-| `SELLER_INFO` | Cine este magazinul, numit în `/terms` și `/privacy`: denumire juridică, număr de înregistrare (IDNO), oraș. Gol = „magazinul care administrează acest bot”. Telegram și clienții așteaptă aici un vânzător real. | gol | `SRL Exemplu, IDNO 1000000000000, Chișinău` |
-| `ADULTS_ONLY` | `1` (și `true`/`yes`/`on`) = doar adulți: `/terms` primește o clauză 18+, iar rezumatul de la finalizare cere clientului să confirme că are 18 ani împliniți. | `0` | `1` |
+| `SELLER_INFO` | Cine este magazinul, numit în `/terms` și `/privacy`: denumire juridică, număr de înregistrare (IDNO), adresă înregistrată, pe o singură linie, fără ghilimele. Gol = „magazinul care administrează acest bot”. Telegram și clienții așteaptă aici un vânzător real. | gol | `SRL Exemplu, IDNO 1000000000000, Chișinău` |
+| `ADULTS_ONLY` | `1` (și `true`/`yes`/`on`) = doar adulți: `/terms` primește o clauză 18+, rezumatul de la finalizare cere clientului să confirme că are 18 ani împliniți, iar botul întreabă **„Ai 18 ani împliniți?”** o singură dată, după alegerea limbii și înainte de meniu sau catalog (răspunsul se păstrează în `users.age_confirmed_at`; *Nu* ține botul închis). `0` = oprit, doar pentru un catalog care poate fi vândut oricui. | `1` | `0` |
+| `BUSINESS_ONLY` | `1` (și `true`/`yes`/`on`) = magazinul acceptă precomenzi doar de la firme din comerț (Legea 278/2007 art. 21(2)), cum spune site-ul vânzătorului; `/terms` și rezumatul de la finalizare o spun. Include regula 18+ și întrebarea despre vârstă. Setează-o doar dacă aceștia sunt într-adevăr clienții. | `0` | `1` |
 | `REVIEWS_ENABLED` | `1` = recenziile produselor sunt active (clienții pot lăsa recenzii; panoul arată pagina Recenzii). `0` = oprit. | `1` | `1` |
-
-> **Încă nu e în `development`:** PR-ul #50, deschis ca ciornă (precomenzi, întrebarea 18+, termeni și confidențialitate),
-> schimbă valoarea implicită `ADULTS_ONLY` în `1` și adaugă `BUSINESS_ONLY` (`1` = se vinde doar firmelor din comerț;
-> `/terms` și rezumatul de la finalizare o spun; implicit `0`). Manualul va trebui completat cu aceste două rânduri după ce #50 este integrat.
 
 ### 6. Limbă și comportamentul chatului
 
@@ -216,8 +213,8 @@ Meniul de administrare arată doar butoanele permise de rolul persoanei.
 Valorile permisiunilor: `USE` 1 · `BROADCAST` 2 · `SETTINGS` 4 · `USERS` 8 · `CATALOG` 16 · `ADMINS` 32 · `OWNER` 64 · `STATS` 128 ·
 `BALANCE` 256 · `PROMO` 512 · `ORDERS` 1024. Valoarea unui rol este suma (USE + ORDERS = `1025`).
 
-**Pentru clienți** (păstrate pentru fiecare persoană): limba (`/language`), mesajele de noutăți pornite/oprite și confidențialitatea
-(`/settings`), numele / telefonul / orașul / adresa salvate (*Profil → Datele mele*), favorite. `/help`, `/support`, `/terms`,
+**Pentru clienți** (păstrate pentru fiecare persoană): răspunsul 18+ (cerut o dată cât `ADULTS_ONLY` sau `BUSINESS_ONLY` este activ), limba (`/language`), mesajele de noutăți pornite/oprite și confidențialitatea
+(`/settings`), numele / telefonul / orașul / adresa salvate (*Profil → Datele mele*), favorite. Textele pentru clienți spun *precomandă*, iar partea de personal spune *comenzi*. `/help`, `/support`, `/terms`,
 `/privacy` și celelalte comenzi din meniul ☰ sunt încorporate.
 
 ### În panoul web (`/admin`)

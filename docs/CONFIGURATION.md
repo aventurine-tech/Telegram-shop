@@ -102,13 +102,10 @@ are not an env setting: they are the **shipping methods** you create in the pane
 | `CHANNEL_ID` | Numeric channel ID. Wins over the username from `CHANNEL_URL` (needed for private channels). A non-numeric value is ignored with a warning. | empty | `-1001234567890` |
 | `HELPER_ID` | Telegram ID of the support person. Used for the Support button and `/support`; when empty, the owner (`OWNER_ID`) is used. | empty | `987654321` |
 | `RULES` | Text of the "Rules" screen. When empty, the Rules button answers "rules not set". | empty | `"1. Be respectful\n2. No spam"` |
-| `SELLER_INFO` | Who the shop is, named in `/terms` and `/privacy`: legal name, registration number (IDNO), city. Empty = "the shop that runs this bot". Telegram and customers expect a real seller here. | empty | `SRL Exemplu, IDNO 1000000000000, Chisinau` |
-| `ADULTS_ONLY` | `1` (also `true`/`yes`/`on`) = adults only: `/terms` gets an 18+ clause and the checkout summary asks the customer to confirm they are 18 or over. | `0` | `1` |
+| `SELLER_INFO` | Who the shop is, named in `/terms` and `/privacy`: legal name, registration number (IDNO), registered address, on one line without quotes. Empty = "the shop that runs this bot". Telegram and customers expect a real seller here. | empty | `SRL Exemplu, IDNO 1000000000000, Chisinau` |
+| `ADULTS_ONLY` | `1` (also `true`/`yes`/`on`) = adults only: `/terms` gets an 18+ clause, the checkout summary asks the customer to confirm they are 18 or over, and the bot asks **"Are you 18 or over?"** once, after language selection and before the menu or catalog (the answer is kept in `users.age_confirmed_at`; *No* keeps the bot closed). `0` = off, only for a catalog that may be sold to anyone. | `1` | `0` |
+| `BUSINESS_ONLY` | `1` (also `true`/`yes`/`on`) = the shop accepts pre-orders only from trade businesses (Law 278/2007 art. 21(2)), as the seller's website says; `/terms` and the checkout line say so. It includes the 18+ rule and the age question. Set it only if that is really who orders here. | `0` | `1` |
 | `REVIEWS_ENABLED` | `1` = product reviews on (customers can review; the panel shows the Reviews page). `0` = off. | `1` | `1` |
-
-> **Not on `development` yet:** the open draft PR #50 (pre-orders, 18+ question, terms and privacy) changes the
-> `ADULTS_ONLY` default to `1` and adds `BUSINESS_ONLY` (`1` = sells only to trade businesses; `/terms` and the checkout
-> line say so; default `0`). This manual will need those two rows once #50 merges.
 
 ### 6. Language & chat behaviour
 
@@ -216,8 +213,8 @@ The admin menu shows only the buttons the person's role allows.
 Permission values: `USE` 1 · `BROADCAST` 2 · `SETTINGS` 4 · `USERS` 8 · `CATALOG` 16 · `ADMINS` 32 · `OWNER` 64 · `STATS` 128 ·
 `BALANCE` 256 · `PROMO` 512 · `ORDERS` 1024. A role's value is the sum (USE + ORDERS = `1025`).
 
-**For customers** (stored per person): language (`/language`), news mailings on/off and privacy (`/settings`), saved
-name / phone / city / address (*Profile → My details*), favorites. `/help`, `/support`, `/terms`, `/privacy` and the
+**For customers** (stored per person): the 18+ answer (asked once while `ADULTS_ONLY` or `BUSINESS_ONLY` is on), language (`/language`), news mailings on/off and privacy (`/settings`), saved
+name / phone / city / address (*Profile → My details*), favorites. Customer texts say *pre-order*; the staff side says *orders*. `/help`, `/support`, `/terms`, `/privacy` and the
 other ☰ menu commands are built in.
 
 ### In the web panel (`/admin`)
