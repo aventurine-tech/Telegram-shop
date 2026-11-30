@@ -342,6 +342,10 @@ The data model, in plain terms:
 Copy `.env.example` to `.env` and fill it in. `TOKEN`, `OWNER_ID` and the `POSTGRES_*` values
 are **required**; everything else has a sensible default.
 
+> **Full manual:** [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) describes every environment variable (purpose, default,
+> example), every setting you change while the bot runs (bot admin menu and web panel), the built-in limits, recipes and
+> troubleshooting (also in [Română](docs/CONFIGURATION.ro.md) and [Русский](docs/CONFIGURATION.ru.md)). The tables below are the short version. Values are read once at start: restart after editing `.env`.
+
 <details open>
 <summary><b>Telegram, orders &amp; payments</b></summary>
 
@@ -384,6 +388,9 @@ Staff with the order-management permission always get order alerts in private ch
 | `CHANNEL_URL` / `CHANNEL_ID`              | Optional news channel (new-product posts, subscription check) | –                                 |
 | `HELPER_ID`                               | Support user Telegram ID                                      | –                                 |
 | `RULES`                                   | Rules text shown in the bot                                   | –                                 |
+| `SELLER_INFO`                             | Who the shop is, named in `/terms` and `/privacy` (legal name, IDNO, city) | – ("the shop that runs this bot") |
+| `ADULTS_ONLY`                             | `1` = 18+ question before the catalog, 18+ clause in `/terms`, age confirmation at checkout | `1`                |
+| `BUSINESS_ONLY`                           | `1` = pre-orders only from trade businesses (Law 278/2007 art. 21(2)); includes the 18+ rule | `0`               |
 | `BOT_LOCALE`                              | Default language (`en`, `ru`, `ro`) for people who haven't chosen one | `ru`                          |
 | `BOT_LOGFILE` / `BOT_AUDITFILE`           | Log file paths                                                | `logs/bot.log` / `logs/audit.log` |
 | `LOG_TO_STDOUT` / `LOG_TO_FILE` / `DEBUG` | `1`/`0` toggles                                               | `1` / `1` / `0`                   |
@@ -713,6 +720,7 @@ Alembic migrations (upgrade → downgrade → upgrade on a real PostgreSQL 16) o
 | [`docs/SECURITY.md`](docs/SECURITY.md) | controls, rules for changes, operator checklist |
 | [`docs/ENTERPRISE_STANDARDS.md`](docs/ENTERPRISE_STANDARDS.md) | quality bar, definition of done, review checklist |
 | [`docs/NEW_SESSION_PROMPT.md`](docs/NEW_SESSION_PROMPT.md) | the prompt to paste at the start of a new chat session to continue where we stopped |
+| [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) | **full manual of environment variables and runtime settings** (bot admin menu, web panel), limits, recipes, troubleshooting; also in [Română](docs/CONFIGURATION.ro.md) and [Русский](docs/CONFIGURATION.ru.md) |
 | [`docs/run-and-test.pdf`](docs/run-and-test.pdf) | step-by-step run and test guide (source `docs/run-and-test.md`; rebuild with `python docs/build_pdf.py`, needs `reportlab`) |
 
 ## 📄 License

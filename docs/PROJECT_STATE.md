@@ -57,7 +57,7 @@ the owner is testing the deployed bot and reporting issues from screenshots.
 4. Work in a branch per change; keep `CHANGELOG.md`, `ROADMAP.md`, `MODULE_STATUS.md` and this file current.
 
 ## Where things are documented
-`AGENTS.md` (rulebook) · `CLAUDE.md` (Claude Code handoff + quirks) · `README.md` (manual: features, config, admin) ·
+`AGENTS.md` (rulebook) · `CLAUDE.md` (Claude Code handoff + quirks) · `README.md` (manual: features, config, admin) · `docs/CONFIGURATION.md` (every env variable and runtime setting) ·
 `CHANGELOG.md` · `ROADMAP.md` · `docs/` — `PROJECT_PRINCIPLES` (requirements register), `DECISIONS`, `GIT_WORKFLOW`, `NAMING_STANDARDS`,
 `TESTING`, `SECURITY`, `ENTERPRISE_STANDARDS`, `MODULE_GUIDE`, `MODULE_STATUS`, `run-and-test.pdf` (source `run-and-test.md`,
 `python docs/build_pdf.py`) · `.env.example`.

@@ -10,6 +10,11 @@ When `development` is promoted to `main`, the Unreleased block becomes a dated r
 
 ## [Unreleased] — `development`
 
+### Configuration manual (2026-11-30)
+- **Added** `docs/CONFIGURATION.md`: every environment variable (purpose, default, example, which are required), the settings changed while the bot runs (bot admin menu and web panel), the limits built into the code, recipes and troubleshooting. Checked against `bot/misc/env.py` and the code that reads each value. Also in Romanian (`CONFIGURATION.ro.md`) and Russian (`CONFIGURATION.ru.md`). The three versions document `ADULTS_ONLY` (on by default) and `BUSINESS_ONLY` and the 18+ question.
+- **Changed** `.env.example` ships `BOT_LOCALE=ru`, the same as the code default (it said `ro`).
+- **Changed** README *Configuration* links to it and lists `SELLER_INFO` and `ADULTS_ONLY`, which were missing from its tables; the documentation table lists the new file.
+
 ### The bot takes pre-orders (2026-11-24)
 The owner decided that nothing is sold through the bot: a customer places a **pre-order**, and the sale takes place when the products are handed over (see D-27).
 - **Changed** everything a customer reads says *pre-order* instead of *order* (en/ru/ro): buttons, checkout, *My pre-orders*, notifications, the MIA screen, help and
