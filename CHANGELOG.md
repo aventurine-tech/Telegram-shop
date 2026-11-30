@@ -10,6 +10,10 @@ When `development` is promoted to `main`, the Unreleased block becomes a dated r
 
 ## [Unreleased] — `development`
 
+### Configuration manual (2026-11-30)
+- **Added** `docs/CONFIGURATION.md`: every environment variable (purpose, default, example, which are required), the settings changed while the bot runs (bot admin menu and web panel), the limits built into the code, recipes and troubleshooting. Checked against `bot/misc/env.py` and the code that reads each value.
+- **Changed** README *Configuration* links to it and lists `SELLER_INFO` and `ADULTS_ONLY`, which were missing from its tables; the documentation table lists the new file.
+
 ### What Telegram's bot rules ask a shop for (2026-11-24)
 The bot was checked against Telegram's bot pages and the Bot Developer Terms (see D-25).
 - **Added** `/help` (what the bot does and every command), `/settings` (language, shop news on/off, privacy) and `/support` (a button to the support account, or the

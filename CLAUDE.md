@@ -8,7 +8,7 @@ Then read [`docs/PROJECT_STATE.md`](docs/PROJECT_STATE.md) (what exists / open i
 [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) · [`docs/TESTING.md`](docs/TESTING.md) · [`docs/NAMING_STANDARDS.md`](docs/NAMING_STANDARDS.md) ·
 [`docs/SECURITY.md`](docs/SECURITY.md) · [`docs/ENTERPRISE_STANDARDS.md`](docs/ENTERPRISE_STANDARDS.md) · [`docs/DECISIONS.md`](docs/DECISIONS.md) ·
 [`docs/MODULE_STATUS.md`](docs/MODULE_STATUS.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`ROADMAP.md`](ROADMAP.md) ·
-[`README.md`](README.md) (user manual) · [`docs/run-and-test.pdf`](docs/run-and-test.pdf) (step-by-step test guide).
+[`README.md`](README.md) (user manual) · [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) (every env variable and runtime setting; update it whenever one is added) · [`docs/run-and-test.pdf`](docs/run-and-test.pdf) (step-by-step test guide).
 
 ## The rules you must not forget (summary of AGENTS.md §1)
 
