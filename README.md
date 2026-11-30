@@ -344,7 +344,7 @@ are **required**; everything else has a sensible default.
 
 > **Full manual:** [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) describes every environment variable (purpose, default,
 > example), every setting you change while the bot runs (bot admin menu and web panel), the built-in limits, recipes and
-> troubleshooting. The tables below are the short version. Values are read once at start: restart after editing `.env`.
+> troubleshooting (also in [Română](docs/CONFIGURATION.ro.md) and [Русский](docs/CONFIGURATION.ru.md)). The tables below are the short version. Values are read once at start: restart after editing `.env`.
 
 <details open>
 <summary><b>Telegram, orders &amp; payments</b></summary>
@@ -719,7 +719,7 @@ Alembic migrations (upgrade → downgrade → upgrade on a real PostgreSQL 16) o
 | [`docs/SECURITY.md`](docs/SECURITY.md) | controls, rules for changes, operator checklist |
 | [`docs/ENTERPRISE_STANDARDS.md`](docs/ENTERPRISE_STANDARDS.md) | quality bar, definition of done, review checklist |
 | [`docs/NEW_SESSION_PROMPT.md`](docs/NEW_SESSION_PROMPT.md) | the prompt to paste at the start of a new chat session to continue where we stopped |
-| [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) | **full manual of environment variables and runtime settings** (bot admin menu, web panel), limits, recipes, troubleshooting |
+| [`docs/CONFIGURATION.md`](docs/CONFIGURATION.md) | **full manual of environment variables and runtime settings** (bot admin menu, web panel), limits, recipes, troubleshooting; also in [Română](docs/CONFIGURATION.ro.md) and [Русский](docs/CONFIGURATION.ru.md) |
 | [`docs/run-and-test.pdf`](docs/run-and-test.pdf) | step-by-step run and test guide (source `docs/run-and-test.md`; rebuild with `python docs/build_pdf.py`, needs `reportlab`) |
 
 ## 📄 License

@@ -1,5 +1,7 @@
 # Configuration manual
 
+🌐 **English** · [Română](CONFIGURATION.ro.md) · [Русский](CONFIGURATION.ru.md)
+
 Everything an operator can set on this shop, in one place: **environment variables** (the `.env` file), then the
 **settings you change while the bot runs** (in the bot's admin menu and in the web panel), then the **fixed limits** that
 are built into the code.
@@ -112,7 +114,7 @@ are not an env setting: they are the **shipping methods** you create in the pane
 
 | Variable | Purpose | Default | Example |
 |---|---|---|---|
-| `BOT_LOCALE` | Default language for people who have not chosen one yet and for system text: `en`, `ru` or `ro`. Every user is asked for their language at `/start` and it is remembered. An unknown value falls back to `ru`. **Code default is `ru`; `.env.example` ships `ro`.** | `ru` | `ro` |
+| `BOT_LOCALE` | Default language for people who have not chosen one yet and for system text: `en`, `ru` or `ro`. Every user is asked for their language at `/start` and it is remembered. An unknown value falls back to `ru`. | `ru` | `ro` |
 | `CLEAN_CHAT` | `1` (default) = keep the chat down to the current menu: bot messages replace each other and the user's own messages are removed once handled. `0`, `false`, `no` or `off` = keep the full history. Read directly from the environment (not in `bot/misc/env.py`). | `1` | `1` |
 | `SHOP_TIMEZONE` | The shop's clock (IANA name). Mailing times typed in the web panel are in this timezone. | `Europe/Chisinau` | `Europe/Chisinau` |
 
