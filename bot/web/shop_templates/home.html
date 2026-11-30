@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+{% if flash %}<p class="flash">{{ flash }}</p>{% endif %}
+<h1>{{ _("shop.catalog") }}</h1>
+{% if categories %}<div class="chips">{% for c in categories %}<a class="pill" href="/c/{{ c.id }}">{{ pick(c, "name") }}</a>{% endfor %}</div>
+{% else %}<p class="mut">{{ _("shop.empty") }}</p>{% endif %}
+<p class="mut">{{ _("shop.preorder_note") }}</p>
+{% endblock %}

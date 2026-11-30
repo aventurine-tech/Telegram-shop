@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+{% if placed %}<p class="flash">{{ _("shop.order.placed", id=order.id) }}</p>{% endif %}
+<h1>{{ _("shop.order.title", id=order.id) }}</h1>
+<p>{{ _("order.status." ~ order.status) }} · {{ order.created_at.strftime("%Y-%m-%d %H:%M") }}</p>
+<table>{% for i in order["items"] %}<tr><td>{{ pick(i, "name") }} × {{ i.quantity }}</td><td class="r">{{ i.line_total|money }} {{ currency() }}</td></tr>{% endfor %}
+{% if order.shipping_name %}<tr><td>{{ pick(order, "shipping_name") }}</td><td class="r">{{ order.delivery_fee|money }} {{ currency() }}</td></tr>{% endif %}
+<tr><td><strong>{{ _("shop.total") }}</strong></td><td class="r"><strong>{{ order.total|money }} {{ currency() }}</strong></td></tr></table>
+<p>{{ _("order.fulfillment." ~ order.fulfillment) }}{% if order.address %}<br>{{ order.address }}{% endif %}<br>{{ order.customer_name }}, {{ order.phone }}
+{% if order.comment %}<br>{{ order.comment }}{% endif %}<br>{{ _("order.paystatus." ~ order.payment_status) }}</p>
+{% if order.fulfillment == "pickup" and pickup_address %}<p>{{ _("checkout.pickup_info", address=pickup_address) }}</p>{% endif %}
+{% if order.tracking_note %}<p>{{ order.tracking_note }}</p>{% endif %}
+{% if pay_pending %}<p class="flash">{{ _("shop.order.mia") }}<br>{% if mia.recipient %}{{ mia.recipient }}<br>{% endif %}{% if mia.phone %}{{ mia.phone }}<br>{% endif %}{% if mia.iban %}{{ mia.iban }}<br>{% endif %}{{ _("shop.order.reference", id=order.id) }}</p>{% endif %}
+{% if placed %}<p class="mut">{{ _("shop.order.footer") }}</p>{% endif %}
+{% endblock %}

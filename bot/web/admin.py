@@ -1810,8 +1810,12 @@ def create_admin_app(bot: Any = None) -> Starlette:
     async def root_redirect(request: Request) -> RedirectResponse:
         return RedirectResponse(url="/admin")
 
+    shop_enabled = EnvKeys.WEB_SHOP_ENABLED.strip() == "1"
+    if shop_enabled:
+        from bot.web.shop import set_notifier_bot as set_shop_bot, shop_routes
+        set_shop_bot(bot)
     routes = [
-        Route("/", root_redirect),
+        *(shop_routes() if shop_enabled else [Route("/", root_redirect)]),
         Route("/health", health_check),
         Route("/metrics", metrics_json),
         Route("/metrics/prometheus", prometheus_metrics),
