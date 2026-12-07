@@ -76,6 +76,9 @@ class EnvKeys(ABC):
     # Tell the owner (and ERROR_ALERT_CHAT_ID, if set) when the bot logs an error. "0" turns it off.
     ERROR_ALERTS: Final = _get_optional("ERROR_ALERTS", "1")
     ERROR_ALERT_CHAT_ID: Final = _get_optional("ERROR_ALERT_CHAT_ID", "")
+    # Short Telegram polling hiccups (timeouts, dropped connection, Bad Gateway) are retried by aiogram on its own.
+    # Alert only after this many failures in a row (about 5 s apart), then send one recovery note.
+    ERROR_ALERT_POLLING_FAILURES: Final = _get_optional("ERROR_ALERT_POLLING_FAILURES", "12")
 
     # A mailing that was still sending when the bot restarted carries on with the people not yet reached
     # (the delivery log says who they are). "0" marks it Interrupted instead, as before.

@@ -92,6 +92,7 @@ are not an env setting: they are the **shipping methods** you create in the pane
 | `ORDERS_CHAT_ID` | Optional extra chat/group that also receives new-order and stale-order alerts. Add the bot to the group first. A numeric ID (`-100…`) or an `@username`. Staff holding the `ORDERS` permission always get alerts in private chat regardless. | empty | `-1001234567890` |
 | `ERROR_ALERTS` | `1` = message the owner (one short line, no traceback) when the bot logs an error: the same problem at most once per 10 minutes, at most 5 alerts per 10 minutes, the rest as one summary line. `0` = off. | `1` | `1` |
 | `ERROR_ALERT_CHAT_ID` | Optional extra chat/group that also receives error alerts. | empty | `-1001234567890` |
+| `ERROR_ALERT_POLLING_FAILURES` | Short Telegram polling errors (timeouts, dropped connection, Bad Gateway) are retried by the bot itself and do not alert. Only this many failures in a row (about 5 s apart) send one alert, then one "connection is back" note. | `12` | `20` |
 | `MAILING_RESUME` | `1` = a mailing that was still sending when the bot restarted carries on with the people it had not reached (only if it started less than 24 hours ago; nobody gets it twice). `0` = such a mailing is marked *Interrupted* instead. | `1` | `1` |
 
 ### 5. Customer-facing links & legal text

@@ -48,6 +48,7 @@ TRANSLATIONS = {"ro": {
         "notify.admin.stale_unhandled": "⏰ <b>Nimeni nu a preluat comanda #{id}.</b>",
         "alert.error.title": "⚠️ <b>Eroare în bot</b>",
         "alert.error.repeats": "S-a repetat încă de {n} ori între timp.",
+        "alert.error.polling_recovered": "✅ Conexiunea cu Telegram a revenit ({n} încercări eșuate la rând).",
         "alert.error.suppressed": "⚠️ <b>Încă {n} erori nu sunt afișate</b> (prea multe într-un timp scurt). Verificați jurnalele botului.",
         "notify.customer.tracking": "📍 Informații noi despre precomanda #{id}.",
         "notify.customer.tracking_note": "📍 {note}",
