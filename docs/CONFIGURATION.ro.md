@@ -92,6 +92,7 @@ Dacă `DELIVERY_ENABLED` și `PICKUP_ENABLED` sunt ambele oprite, se scrie un av
 | `ORDERS_CHAT_ID` | Chat/grup suplimentar opțional care primește și alertele de comenzi noi și de comenzi rămase fără răspuns. Adaugă întâi botul în grup. ID numeric (`-100…`) sau `@username`. Personalul cu permisiunea `ORDERS` primește oricum alertele în chat privat. | gol | `-1001234567890` |
 | `ERROR_ALERTS` | `1` = botul scrie proprietarului (o linie scurtă, fără traceback) când înregistrează o eroare: aceeași problemă cel mult o dată la 10 minute, cel mult 5 alerte la 10 minute, restul într-un mesaj-sumar. `0` = oprit. | `1` | `1` |
 | `ERROR_ALERT_CHAT_ID` | Chat/grup suplimentar opțional care primește și alertele de eroare. | gol | `-1001234567890` |
+| `ERROR_ALERT_POLLING_FAILURES` | Erorile scurte de polling Telegram (timeout, conexiune întreruptă, Bad Gateway) sunt reîncercate de bot și nu alertează. Doar atâtea eșecuri la rând (la ~5 s distanță) trimit o alertă, apoi o notă „conexiunea a revenit”. | `12` | `20` |
 | `MAILING_RESUME` | `1` = o expediere în masă care încă trimitea la repornirea botului continuă cu persoanele neatinse (doar dacă a început acum mai puțin de 24 de ore; nimeni nu primește de două ori). `0` = o astfel de expediere este marcată *Întreruptă*. | `1` | `1` |
 
 ### 5. Linkuri și texte juridice pentru clienți

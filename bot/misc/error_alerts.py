@@ -24,6 +24,14 @@ MAX_PER_WINDOW = 5
 FLUSH_EVERY_S = 5
 MAX_PENDING = 50        # distinct problems waiting for the next flush (an outage cannot grow memory)
 MAX_TEXT = 300
+POLL_GAP_S = 60         # no polling failure for this long = polling recovered (aiogram retries every few seconds)
+
+# aiogram logs every failed getUpdates call as an ERROR and retries by itself; these exception types are short
+# network/Telegram-side hiccups. Anything else on that line (e.g. a rejected token) alerts at once.
+_POLL_LOGGER = "aiogram.dispatcher"
+_POLL_PREFIX = "Failed to fetch updates"
+_POLL_TRANSIENT = ("TelegramNetworkError", "TelegramServerError", "TelegramRetryAfter", "TimeoutError",
+                   "ClientError", "ConnectionError")
 
 _TOKEN = re.compile(r"\b\d{6,}:[A-Za-z0-9_-]{30,}\b")
 _NUMBERS = re.compile(r"\d+")
@@ -54,6 +62,8 @@ class ErrorAlertHandler(logging.Handler):
         if record.levelno < logging.ERROR or record.name.startswith("bot.error_alerts"):      # our own failures never alert (no loops)
             return
         try:
+            if self.alerter.note_polling(record):
+                return
             self.alerter.submit(*summarize(record))
         except Exception:
             pass
@@ -70,6 +80,10 @@ class ErrorAlerter:
         self._window_start = clock()
         self._sent_in_window = 0
         self._suppressed = 0
+        self._poll_failures = 0                     # consecutive transient polling failures (current outage)
+        self._poll_last = 0.0
+        self._poll_alerted = False
+        self._poll_recovered: list[int] = []       # outage lengths (failures) waiting for a recovery note
         self._handler: ErrorAlertHandler | None = None
         self._task: asyncio.Task | None = None
 
@@ -84,12 +98,54 @@ class ErrorAlerter:
             else:
                 self._suppressed += 1
 
+    def note_polling(self, record: logging.LogRecord) -> bool:
+        """True if the record is a transient polling failure that was absorbed (no immediate alert).
+
+        Only when failures keep coming (ERROR_ALERT_POLLING_FAILURES in a row, no quiet gap) does one alert go out.
+        """
+        if record.name != _POLL_LOGGER:
+            return False
+        try:
+            msg = record.getMessage()
+        except Exception:
+            return False
+        if not msg.startswith(_POLL_PREFIX):
+            return False
+        kind = msg[len(_POLL_PREFIX):].lstrip(" -").split(":", 1)[0].strip()
+        if kind not in _POLL_TRANSIENT:
+            return False
+        try:
+            threshold = max(1, int(EnvKeys.ERROR_ALERT_POLLING_FAILURES))
+        except (TypeError, ValueError):
+            threshold = 12
+        now = self._clock()
+        with self._lock:
+            if self._poll_failures and now - self._poll_last >= POLL_GAP_S:
+                self._end_outage_locked()
+            self._poll_failures += 1
+            self._poll_last = now
+            fire = self._poll_failures == threshold
+            if fire:
+                self._poll_alerted = True
+        if fire:
+            self.submit(f"{_POLL_LOGGER}|polling-down",
+                        f"{_POLL_LOGGER}: {threshold} polling failures in a row, last: {_TOKEN.sub('***', msg)[:MAX_TEXT - 80]}")
+        return True
+
+    def _end_outage_locked(self) -> None:
+        if self._poll_alerted:
+            self._poll_recovered.append(self._poll_failures)
+        self._poll_failures, self._poll_alerted = 0, False
+
     # --- decisions -----------------------------------------------------------------------------------------------
     def drain(self) -> list[str]:
         """The messages to send now (already localized); updates cooldowns and the window budget."""
         now = self._clock()
         with self._lock:
             pending, self._pending = self._pending, {}
+            if self._poll_failures and now - self._poll_last >= POLL_GAP_S:
+                self._end_outage_locked()
+            recovered, self._poll_recovered = self._poll_recovered, []
         if now - self._window_start >= WINDOW_S:
             self._window_start, self._sent_in_window = now, 0
         out: list[str] = []
@@ -114,6 +170,8 @@ class ErrorAlerter:
             out.append(localize("alert.error.suppressed", n=self._suppressed))
             self._suppressed = 0
             self._sent_in_window += 1
+        for n in recovered:     # a recovery note is not an error: not counted against the window budget
+            out.append(localize("alert.error.polling_recovered", n=n))
         return out
 
     def targets(self) -> list[int | str]:

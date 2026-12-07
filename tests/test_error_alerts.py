@@ -131,3 +131,50 @@ def test_switch_off(monkeypatch):
     from bot.misc import EnvKeys
     monkeypatch.setattr(EnvKeys, "ERROR_ALERTS", "0", raising=False)
     assert ea.start_error_alerts(AsyncMock()) is None
+
+
+# --- transient polling errors -----------------------------------------------------------------------------------
+def poll(kind="TelegramNetworkError", detail="HTTP Client says - Request timeout error"):
+    return record("Failed to fetch updates - %s: %s", "aiogram.dispatcher", None, kind, detail)
+
+
+def test_few_polling_errors_do_not_alert():
+    a, _ = make()
+    h = ErrorAlertHandler(a)
+    for _ in range(11):
+        h.handle(poll())
+    assert not a._pending
+
+
+async def test_persistent_polling_errors_alert_once_then_recovery_note(monkeypatch):
+    from bot.misc import EnvKeys
+    monkeypatch.setattr(EnvKeys, "ERROR_ALERT_POLLING_FAILURES", "12", raising=False)
+    clock = Clock()
+    a, bot = make(clock)
+    h = ErrorAlertHandler(a)
+    for _ in range(30):
+        h.handle(poll("TelegramServerError", "Bad Gateway"))
+    assert await a.flush() == 1 and "polling failures in a row" in bot.send_message.await_args.args[1]
+    clock.t += ea.POLL_GAP_S
+    assert await a.flush() == 1
+    assert "alert.error.polling_recovered" in bot.send_message.await_args.args[1]
+
+
+async def test_gap_resets_the_count_and_no_recovery_note_without_alert():
+    clock = Clock()
+    a, bot = make(clock)
+    h = ErrorAlertHandler(a)
+    for _ in range(8):
+        h.handle(poll())
+    clock.t += ea.POLL_GAP_S
+    for _ in range(8):
+        h.handle(poll())
+    assert not a._pending
+    clock.t += ea.POLL_GAP_S
+    assert await a.flush() == 0
+
+
+def test_non_transient_polling_error_still_alerts():
+    a, _ = make()
+    ErrorAlertHandler(a).handle(poll("TelegramUnauthorizedError", "Unauthorized"))
+    assert len(a._pending) == 1
