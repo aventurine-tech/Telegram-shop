@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "_cards.html" import grid, pager %}{% block body %}
+<p class="mut">{% if parent %}<a href="/c/{{ parent.id }}">{{ pick(parent, "name") }}</a> / {% else %}<a href="/">{{ _("shop.catalog") }}</a> / {% endif %}</p>
+<h1>{{ pick(category, "name") }}</h1>
+{% if children %}<div class="chips">{% for c in children %}<a class="pill" href="/c/{{ c.id }}">{{ pick(c, "name") }}</a>{% endfor %}</div>{% endif %}
+{% if cards %}{{ grid(cards) }}{{ pager("?", number, pages) }}{% elif not children %}<p class="mut">{{ _("shop.empty") }}</p>{% endif %}
+{% endblock %}

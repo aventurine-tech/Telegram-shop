@@ -111,6 +111,14 @@ class EnvKeys(ABC):
     DEBUG: Final = _get_optional("DEBUG", "0")
     REVIEWS_ENABLED: Final = _get_optional("REVIEWS_ENABLED", "1")
 
+    # Web storefront (customers browse and place pre-orders in a browser; they sign in with Telegram)
+    # "1": serve the storefront at "/" next to the staff panel at "/admin". "0" (default): "/" opens the panel as before.
+    WEB_SHOP_ENABLED: Final = _get_optional("WEB_SHOP_ENABLED", "0")
+    # The bot whose Telegram Login Widget signs customers in. Empty: the main bot (TOKEN) and its @username.
+    # A separate small bot works too: the Telegram id is the same, so the customer keeps their cart and orders.
+    WEB_LOGIN_BOT_TOKEN: Final = _get_optional("WEB_LOGIN_BOT_TOKEN", "")
+    WEB_LOGIN_BOT_USERNAME: Final = _get_optional("WEB_LOGIN_BOT_USERNAME", "").lstrip("@")
+
     # Web admin panel
     ADMIN_HOST: Final = _get_optional("ADMIN_HOST", _get_optional("MONITORING_HOST", "localhost"))
     ADMIN_PORT: Final = int(_get_optional("ADMIN_PORT", _get_optional("MONITORING_PORT", "9090")))

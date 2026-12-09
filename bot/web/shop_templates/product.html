@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}
+<p class="mut">{% if category %}<a href="/c/{{ category.id }}">{{ pick(category, "name") }}</a>{% endif %}</p>
+{% if flash %}<p class="flash">{{ flash }}</p>{% endif %}
+<div class="two"><div>{% if picture %}<img src="/img/{{ current.id }}" alt="" style="width:100%;border-radius:12px">{% endif %}</div>
+<div><h1>{{ pick(head, "name") }}</h1>
+{% if options %}<div>{% for o in options %}<a class="pill {% if o.id == current.id %}on{% endif %} {% if (o.stock or 0) <= 0 %}off{% endif %}" href="/p/{{ o.id }}">{{ o.variant_label }}</a>{% endfor %}</div>{% endif %}
+<p>{% if on_sale %}<span class="old">{{ original|money }}</span>{% endif %}<strong style="font-size:1.4rem">{{ price|money }} {{ currency() }}</strong></p>
+<p style="white-space:pre-line">{{ pick(head, "description") }}</p>
+{% if (current.stock or 0) > 0 %}<p class="mut">{{ _("shop.item.in_stock", count=current.stock) }}</p>
+<form method="post" action="/cart/add" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="item_id" value="{{ current.id }}">
+<input type="number" name="qty" value="1" min="1" max="{{ [current.stock, 99]|min }}" style="width:90px"><button class="p">{{ _("shop.add") }}</button></form>
+{% else %}<p class="mut">{{ _("shop.item.out_of_stock") }}</p>{% endif %}
+</div></div>
+{% endblock %}

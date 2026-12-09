@@ -136,6 +136,9 @@ Dacă `DELIVERY_ENABLED` și `PICKUP_ENABLED` sunt ambele oprite, se scrie un av
 | `ADMIN_PASSWORD` | Parola primului cont, aceeași regulă. Schimb-o apoi la *Contul meu*. | `admin` | o parolă puternică |
 | `SECRET_KEY` | Semnează cookie-ul de sesiune și criptează secretele autentificării în doi pași. Generează cu `python -c "import secrets; print(secrets.token_hex(32))"`. Schimbarea ei deconectează pe toți **și** face secretele din doi pași ilizibile (un Admin trebuie să reseteze acele conturi). | `change-me-in-production` | 64 de caractere hex |
 | `ADMIN_COOKIE_SECURE` | Marchează cookie-ul de sesiune `Secure` (doar HTTPS). `auto` = activ, cu excepția panoului accesibil doar local. Forțează cu `1` / `0` (și `true/yes`, `false/no`) când un reverse proxy încheie TLS. | `auto` | `auto` |
+| `WEB_SHOP_ENABLED` | `1` pornește vitrina web pentru clienți la `/` (catalog, coș, finalizare, istoricul precomenzilor; clienții se autentifică cu Telegram). Panoul pentru personal rămâne la `/admin`. `0`: `/` deschide panoul ca înainte. Necesită un domeniu HTTPS public, `/setdomain` pentru botul de autentificare în BotFather și un reverse proxy care trimite tot **în afară de** `/admin`, `/metrics` și `/health`. | `0` | `1` |
+| `WEB_LOGIN_BOT_TOKEN` | Tokenul botului al cărui buton *Log in with Telegram* autentifică clienții. Gol: botul principal (`TOKEN`). Un bot separat, mic, merge: id-urile Telegram sunt globale, deci clienții își păstrează coșul, comenzile și răspunsul 18+. | gol | `123456:ABC…` |
+| `WEB_LOGIN_BOT_USERNAME` | Username-ul (fără `@`) acelui bot. Gol: se citește de la botul principal la pornire. Setați-l când `WEB_LOGIN_BOT_TOKEN` este setat. | gol | `umbra_login_bot` |
 
 **Blocaj de siguranță:** botul **refuză să pornească** dacă `SECRET_KEY` sau `ADMIN_PASSWORD` are încă valoarea implicită *și*
 panoul este accesibil, adică `ADMIN_HOST` nu este local sau `WEBHOOK_ENABLED=1`. La o legare doar locală scrie doar un avertisment.

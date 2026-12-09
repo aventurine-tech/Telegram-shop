@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block title %}{{ _("shop.name") }}{% endblock %}</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--line:#e3e2dc;--acc:#2f5d50;--accfg:#fff;--bad:#a4281f;--ok:#2d6a3e}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--fg:#ecebe6;--mut:#a09f98;--card:#201f1e;--line:#37352f;--acc:#6fb39f;--accfg:#10201b;--bad:#ff8a80;--ok:#7fcf93}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}header{border-bottom:1px solid var(--line);background:var(--card)}
+.bar{max-width:1000px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar .brand{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--fg)}.bar form.s{flex:1;min-width:160px;display:flex;gap:6px}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 48px}footer{max-width:1000px;margin:0 auto;padding:16px;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line)}
+input,select,textarea,button,.btn{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+textarea{width:100%}input[type=text],input[type=tel],input[type=search],select{width:100%}.bar input[type=search]{flex:1}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}button.p,.btn.p{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:600}
+button.l{border:0;background:none;color:var(--acc);padding:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;padding:0;list-style:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:100%}
+.card a.c{text-decoration:none;color:inherit;display:block}.card .ph{aspect-ratio:1/1;background:var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.card .t{padding:10px 12px}.mut{color:var(--mut)}.old{text-decoration:line-through;color:var(--mut);margin-right:6px}
+.flash{padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--ok);margin-bottom:14px}.err{border-color:var(--bad);color:var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.r,th.r{text-align:right}
+label{display:block;margin:12px 0 4px;font-weight:600}.opt{font-weight:400;display:flex;gap:8px;align-items:center;margin:4px 0}.opt input{width:auto}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pg{display:flex;gap:10px;margin-top:18px}.chips a{margin-right:6px}
+.pill{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none;margin:0 6px 6px 0}.pill.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.pill.off{color:var(--mut);text-decoration:line-through}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.legal{max-width:760px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="/">{{ _("shop.name") }}</a>
+{% if user %}
+<form class="s" action="/search" method="get"><input type="search" name="q" placeholder="{{ _('shop.search') }}" maxlength="100"><button class="p">{{ _("shop.search.go") }}</button></form>
+<a href="/cart">{{ _("shop.nav.cart") }}</a><a href="/orders">{{ _("shop.nav.orders") }}</a>
+<form action="/logout" method="post" style="margin:0"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="l">{{ _("shop.nav.logout") }}</button></form>
+{% endif %}
+<span style="margin-left:auto">{% for code, label in languages %}<a href="?lang={{ code }}" {% if code == lang %}style="font-weight:700"{% endif %}>{{ code|upper }}</a> {% endfor %}</span>
+</div></header>
+<main>{% block body %}{% endblock %}</main>
+<footer><a href="/terms">{{ _("shop.nav.terms") }}</a> · <a href="/privacy">{{ _("shop.nav.privacy") }}</a>{% if seller %}<br>{{ seller }}{% endif %}</footer>
+</body></html>

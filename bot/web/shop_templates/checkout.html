@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ _("shop.checkout") }}</h1>
+{% if error %}<p class="flash err">{{ error }}</p>{% endif %}
+<table>{% for r in rows %}<tr><td>{{ pick(r.line, "name") }} × {{ r.data.qty }}</td><td class="r">{{ r.data.line_total|money }} {{ currency() }}</td></tr>{% endfor %}
+<tr><td><strong>{{ _("shop.total") }}</strong></td><td class="r"><strong>{{ total|money }} {{ currency() }}</strong></td></tr></table>
+<form method="post" action="/checkout"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>{{ _("shop.checkout.receive") }}</label>
+{% for f in fulfillments %}<label class="opt"><input type="radio" name="fulfillment" value="{{ f }}" {% if v.fulfillment == f %}checked{% endif %}> {{ _("order.fulfillment." ~ f) }}</label>{% endfor %}
+{% if pickup_address and "pickup" in fulfillments %}<p class="mut" id="pickup">{{ _("checkout.pickup_info", address=pickup_address) }}</p>{% endif %}
+<div id="delivery">
+{% if shipping %}<label>{{ _("shop.checkout.shipping") }}</label>
+{% for m in shipping %}<label class="opt"><input type="radio" name="shipping" value="{{ m.id }}" {% if v.shipping == m.id|string %}checked{% endif %}> {{ pick(m, "name") }} — {% if m.fee > 0 %}{{ m.fee|money }} {{ currency() }}{% else %}{{ _("shop.free") }}{% endif %}</label>{% endfor %}{% endif %}
+<label for="address">{{ _("shop.checkout.address") }}</label><textarea id="address" name="address" rows="3" maxlength="500">{{ v.address }}</textarea></div>
+<label for="name">{{ _("shop.checkout.name") }}</label><input type="text" id="name" name="name" value="{{ v.name }}" maxlength="100" required>
+<label for="phone">{{ _("shop.checkout.phone") }}</label><input type="tel" id="phone" name="phone" value="{{ v.phone }}" maxlength="32" required>
+<label for="comment">{{ _("shop.checkout.comment") }}</label><textarea id="comment" name="comment" rows="2" maxlength="500">{{ v.comment }}</textarea>
+<label>{{ _("shop.checkout.payment") }}</label>
+{% for p in payments %}<label class="opt"><input type="radio" name="payment" value="{{ p }}" {% if v.payment == p %}checked{% endif %}> {{ _("shop.pay." ~ p) }}</label>{% endfor %}
+<p class="mut"><em>{{ agree|tg|safe }}</em></p>
+<button class="p">{{ _("shop.checkout.confirm") }}</button></form>
+<script>
+(function(){var f=document.querySelectorAll('input[name=fulfillment]'),d=document.getElementById('delivery'),p=document.getElementById('pickup');
+function u(){var v=document.querySelector('input[name=fulfillment]:checked');var del=v&&v.value==='delivery';d.style.display=del?'':'none';if(p)p.style.display=del?'none':'';}
+f.forEach(function(x){x.addEventListener('change',u)});u();})();
+</script>
+{% endblock %}

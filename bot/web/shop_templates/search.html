@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_cards.html" import grid, pager %}{% block body %}
+<h1>{{ _("shop.search.title") }}</h1>
+{% if q and cards %}{{ grid(cards) }}{{ pager("?q=" ~ q|urlencode ~ "&", number, pages) }}{% elif q %}<p class="mut">{{ _("shop.search.none") }}</p>{% endif %}
+{% endblock %}

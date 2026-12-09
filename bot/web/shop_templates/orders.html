@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_cards.html" import pager %}{% block body %}
+<h1>{{ _("shop.nav.orders") }}</h1>
+{% if orders %}<table>{% for o in orders %}<tr><td><a href="/orders/{{ o.id }}">№ {{ o.id }}</a></td><td>{{ o.created_at.strftime("%Y-%m-%d %H:%M") }}</td><td>{{ _("order.status." ~ o.status) }}</td><td class="r">{{ o.total|money }} {{ currency() }}</td></tr>{% endfor %}</table>{{ pager("?", number, pages) }}
+{% else %}<p class="mut">{{ _("shop.orders.none") }}</p>{% endif %}
+{% endblock %}
